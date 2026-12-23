@@ -2,188 +2,247 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="A Spotify web player clone built with HTML, CSS and JavaScript.">
   <title>Spotify - Web Player: Music for everyone</title>
-  <link rel="icon" href="Spotify_icon.jpg">
+  <link rel="icon" href="images/ui/Spotify_icon.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <script>try{if(JSON.parse(localStorage.getItem("sp_theme"))==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="view-home">
   <div class="main">
-    <!-- sidebar -->
-    <div class="sidebar">
-      
-      <div class="nav">
-        <div class="nav-option">
-          <i class="fa-solid fa-house"></i>
-          <a href="#">Home</a>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav">
+        <div class="nav-head">
+          <button class="brand" id="brand-home" aria-label="Spotify home">
+            <span class="brand-logo"><i class="fa-brands fa-spotify"></i></span>
+            <span class="brand-name">Spotify</span>
+          </button>
+          <button class="side-btn theme-btn" id="theme-btn-side" aria-label="Switch to light theme" title="Switch theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+          <button class="side-btn" id="sidebar-hide" aria-label="Hide sidebar" title="Hide sidebar"><i class="fa-solid fa-table-columns"></i></button>
         </div>
-        <div class="nav-option">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <a href="#">Search</a>
+      </nav>
+      <section class="library">
+        <div class="lib-head">
+          <div class="lib-title"><i class="fa-solid fa-book-open"></i><span>Your Library</span><span class="lib-count" id="lib-count">0</span></div>
+          <button class="lib-add" id="add-playlist" aria-label="Create playlist" title="Create playlist"><i class="fa-solid fa-plus"></i></button>
         </div>
+
+        <div class="seg" id="lib-chips" role="tablist" aria-label="Library filter">
+          <button class="seg-btn active" type="button" data-lib="playlist">Playlists</button>
+          <button class="seg-btn" type="button" data-lib="artist">Artists</button>
+        </div>
+
+        <div class="lib-scroll">
+          <div class="lib-list" id="lib-list"></div>
+
+          <div class="promo promo--create" id="create-box">
+            <span class="promo-ico"><i class="fa-solid fa-plus"></i></span>
+            <div class="promo-body">
+              <p class="promo-title">Create your first playlist</p>
+              <p class="promo-text">It's easy, we'll help you</p>
+            </div>
+            <button class="badge" id="create-playlist">Create</button>
+          </div>
+          <div class="promo promo--pod">
+            <span class="promo-ico"><i class="fa-solid fa-microphone-lines"></i></span>
+            <div class="promo-body">
+              <p class="promo-title">Find podcasts to follow</p>
+              <p class="promo-text">Never miss an episode</p>
+            </div>
+            <button class="badge" id="browse-podcast">Browse</button>
+          </div>
+        </div>
+
+      </section>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content" id="main-content">
+
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button class="round-btn" id="sidebar-toggle" aria-label="Hide sidebar" title="Hide sidebar"><i class="fa-solid fa-table-columns"></i></button>
+          <button class="round-btn" id="nav-back" aria-label="Back"><i class="fa-solid fa-angle-left"></i></button>
+          <button class="round-btn hide-md" id="nav-forward" aria-label="Forward"><i class="fa-solid fa-angle-right"></i></button>
+        </div>
+        <div class="topsearch" id="topsearch">
+          <div class="topsearch-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="search-input" placeholder="What do you want to play?" autocomplete="off" aria-label="Search" aria-controls="search-pop">
+            <button class="search-clear" id="search-clear" aria-label="Clear search" hidden><i class="fa-solid fa-xmark"></i></button>
+            <span class="search-eq" aria-hidden="true"><b></b><b></b><b></b></span>
+          </div>
+          <div class="search-pop" id="search-pop" hidden></div>
+        </div>        <div class="topbar-right">
+          <button class="badge btn-white hide-md" id="premium-btn">Explore Premium</button>
+          <button class="badge btn-dark" id="install-btn"><i class="fa-regular fa-circle-down"></i>Install App</button>
+          <button class="round-btn theme-btn" id="theme-btn" aria-label="Switch to light theme" title="Switch theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+          <button class="avatar" id="user-btn" aria-label="Profile" aria-haspopup="menu"><i class="fa-solid fa-user"></i></button>
+        </div>
+      </header>
+
+      <div class="hero" id="hero">
+        <h1 id="greeting">Good evening</h1>
+        <div class="chips" id="chips" role="tablist" aria-label="Browse sections"></div>
       </div>
-        
-      <div class="library">
-        <div class="options">
-          <div class="lib-option nav-option">
-            <i class="fa-solid fa-book"></i>
-            <a href="#">Your Library</a>
-          </div>
-          <div class="icons">
-            <i class="fa-solid fa-plus"></i>
-            <i class="fa-solid fa-arrow-right"></i>
-          </div>
-        </div>
 
+      <!-- Quick picks and featured banner -->
+      <div id="landing">
+        <div class="quick-grid" id="quick-grid"></div>
 
-        <div class="lib-box">
-          <div class="box">
-            <div class="box-p1">Create your first playlist</div>
-            <div class="box-p2">It's easy, we'll help you</div>
-            <button class="badge">Create Playlist</button>
+        <div class="banner" id="banner">
+          <img class="banner-img" id="banner-img" alt="">
+          <div class="banner-text" id="banner-text">
+            <span class="banner-tag" id="banner-tag"></span>
+            <h2 id="banner-title"></h2>
+            <p class="banner-desc" id="banner-desc"></p>
+            <p class="banner-meta" id="banner-meta"></p>
+            <div class="banner-actions">
+              <button class="banner-play" id="banner-play" type="button"><i class="fa-solid fa-play"></i>Play</button>
+              <button class="banner-follow" id="banner-follow" type="button">Follow</button>
+            </div>
           </div>
-          <div class="box">
-            <div class="box-p1">Let's find some podcast to follow</div>
-            <div class="box-p2">We'll keep you updated on new episodes</div>
-            <button class="badge">Brouse Podcast</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- main content -->
-    <div class="main-content">
-
-      <!-- Sticky Nav -->
-      <div class="sticky-nav">
-        <div class="sticky-icons">
-          <i class="fa-solid fa-angle-left"></i>
-          <i class="fa-solid fa-angle-right hide" class="hide"></i>
-        </div>
-        <div class="sticky-buttons">
-          <button class="badge btn-white hide" >Explore Premiun</button>
-          <button class="badge btn-dark"><i class="fa-regular fa-circle-down" style="margin-right: 0.4rem;"></i>Install App</button>
-          <i class="fa-regular fa-user"></i>
-        </div>
-      </div>
-
-      <!-- Cards -->
-      <div class="cards">
-        <h2>Recently Played</h2>
-        <div class="cards-container">
-          <div class="card">
-            <img class="card-img" src="card1img.jpeg" alt="rec-played">
-            <p class="card-title">Top 50 - Global</p>
-            <p class="card-info">Your daily updates of the most played tracks...</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="cards">
-        <h2>Trending now near you</h2>
-        <div class="cards-container">
-          <div class="card">
-            <img class="card-img" src="card2img.jpeg" alt="rec-played">
-            <p class="card-title">Mahiye Jinna Sohna</p>
-            <p class="card-info">Your daily updates of the most played tracks...</p>
-          </div>
-          <div class="card">
-            <img class="card-img" src="card3img.jpeg" alt="rec-played">
-            <p class="card-title">Mere Pass Tum Ho</p>
-            <p class="card-info">Your daily updates of the most played tracks...</p>
-          </div>
-          <div class="card">
-            <img class="card-img" src="card4img.jpeg" alt="rec-played">
-            <p class="card-title">LEO Hits</p>
-            <p class="card-info">Your daily updates of the most played tracks...</p>
-          </div>
-          <div class="card">
-            <img class="card-img" src="card3img.jpeg" alt="rec-played">
-            <p class="card-title">Qawali Hits</p>
-            <p class="card-info">Your daily updates of the most played tracks...</p>
-          </div>
-          <div class="card">
-            <img class="card-img" src="card2img.jpeg" alt="rec-played">
-            <p class="card-title">Mahiye sohna Tu..</p>
-            <p class="card-info">Your daily updates of the most played tracks...</p>
-          </div>
+          <div class="banner-dots" id="banner-dots" role="tablist" aria-label="Featured"></div>
         </div>
       </div>
 
-      <div class="cards">
-        <h2>Featured Chart</h2>
-        <div class="cards-container">
-          <div class="card">
-            <img class="card-img" src="card5img.jpeg" alt="rec-played">
-            <p class="card-title">Top 50 - Global</p>
-            <p class="card-info">Your daily updates of the most played tracks...</p>
-          </div>
-          <div class="card">
-            <img class="card-img" src="card6img.jpeg" alt="rec-played">
-            <p class="card-title">Top 50 - Indian</p>
-            <p class="card-info">Your daily updates of the most played tracks...</p>
-          </div>
-          <div class="card">
-            <img class="card-img" src="card1img.jpeg" alt="rec-played">
-            <p class="card-title">Top Hits</p>
-            <p class="card-info">Your daily updates of the most played tracks...</p>
-          </div>
+      <div class="no-results" id="no-results" hidden>
+        <i class="fa-regular fa-face-frown"></i>
+        <p>No results found</p>
+        <span>Try a different song, artist or playlist.</span>
+      </div>
+
+      <!-- Card sections are rendered by script.js -->
+      <div id="sections"></div>
+
+      <footer class="end" id="end">
+        <h2 class="end-title">Your listening, so far</h2>
+        <div class="stats-grid" id="stats">
+          <div class="stat" style="--h: 145"><span class="stat-ico"><i class="fa-solid fa-play"></i></span><p class="stat-value" data-stat="plays">0</p><p class="stat-label">Songs played</p></div>
+          <div class="stat" style="--h: 205"><span class="stat-ico"><i class="fa-solid fa-clock"></i></span><p class="stat-value" data-stat="minutes">0</p><p class="stat-label">Minutes listened</p></div>
+          <div class="stat" style="--h: 340"><span class="stat-ico"><i class="fa-solid fa-heart"></i></span><p class="stat-value" data-stat="liked">0</p><p class="stat-label">Liked songs</p></div>
+          <div class="stat" style="--h: 30"><span class="stat-ico"><i class="fa-solid fa-list-ul"></i></span><p class="stat-value" data-stat="playlists">0</p><p class="stat-label">Your playlists</p></div>
         </div>
-      </div>
 
-      <!-- footer -->
-      <div class="footer">
-        <div class="line"></div>
-      </div>
-    </div>
+        <div class="ribbon" id="ribbon" aria-label="Artists to explore">
+          <div class="ribbon-track" id="ribbon-track"></div>
+        </div>
 
-    <!-- Music Player -->
-    <div class="music-player">
+        <div class="cta">
+          <div class="cta-text">
+            <h3>Listen without limits</h3>
+            <p>Go ad-free, play any song, and take your music anywhere with Premium.</p>
+            <div class="cta-perks">
+              <span><i class="fa-solid fa-circle-check"></i>Ad-free music</span>
+              <span><i class="fa-solid fa-circle-check"></i>Offline listening</span>
+              <span><i class="fa-solid fa-circle-check"></i>High sound quality</span>
+            </div>
+          </div>
+          <button class="badge" id="cta-btn">Try Premium</button>
+        </div>
+
+        <div class="foot">
+          <div class="foot-grid">
+            <div class="foot-col"><h4>Company</h4><a href="#">About</a><a href="#">Jobs</a><a href="#">For the Record</a></div>
+            <div class="foot-col"><h4>Communities</h4><a href="#">For Artists</a><a href="#">Developers</a><a href="#">Advertising</a></div>
+            <div class="foot-col"><h4>Useful links</h4><a href="#">Support</a><a href="#">Web Player</a><a href="#">Free Mobile App</a></div>
+            <div class="foot-col"><h4>Follow us</h4>
+              <div class="socials">
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="foot-bottom"><span>&copy; 2025 Spotify Clone</span><span>Built with HTML, CSS and JavaScript</span></div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Music player -->
+    <div class="music-player" id="music-player">
+      <button class="collapse-btn" id="collapse-btn" aria-label="Close player"><i class="fa-solid fa-angle-down"></i></button>
+      <div class="mini-progress"><span id="mini-fill"></span></div>
 
       <div class="album">
-        <div class="album-options">
-          <img src="album_picture.jpeg" alt="">
+        <div class="album-options" id="album-options">
+          <img src="images/ui/album_picture.jpeg" alt="Album art" id="album-img">
           <div class="album-info">
-            <p class="info-title">Daylight</p>
-            <p class="info-name">David Kushner</p>
+            <p class="info-title" id="track-title">Daylight</p>
+            <p class="info-name" id="track-artist">David Kushner</p>
           </div>
           <div class="album-icons">
-            <i class="fa-regular fa-heart"></i>
-            <i class="fa-solid fa-headphones"></i>
+            <button id="like-btn" aria-label="Like"><i class="fa-regular fa-heart"></i></button>
+            <button id="device-btn" aria-label="Listening device"><i class="fa-solid fa-headphones"></i></button>
           </div>
         </div>
       </div>
 
       <div class="player">
         <div class="player-controls">
-          <i class="fa-solid fa-shuffle"></i>
-          <i class="fa-solid fa-backward-step"></i>
-          <i class="fa-solid fa-circle-play" style="opacity: 1; font-size: 1.8rem;" ></i>
-          <i class="fa-solid fa-forward-step"></i>
-          <i class="fa-solid fa-layer-group"></i>
+          <button class="ctl-extra" id="shuffle-btn" aria-label="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+          <button class="ctl-skip" id="prev-btn" aria-label="Previous"><i class="fa-solid fa-backward-step"></i></button>
+          <button class="play-btn" id="play-btn" aria-label="Play"><i class="fa-solid fa-circle-play"></i></button>
+          <button id="next-btn" aria-label="Next"><i class="fa-solid fa-forward-step"></i></button>
+          <button class="ctl-extra" id="queue-btn" aria-label="Queue"><i class="fa-solid fa-layer-group"></i></button>
         </div>
         <div class="playback-bar">
-          <span class="curr-time">0:00</span>
-          <input type="range" min="0" max="100" class="progress-bar">
-          <span class="tot-time">3:30</span>
+          <span class="curr-time" id="curr-time">0:00</span>
+          <input type="range" min="0" max="1000" value="0" class="progress-bar" id="progress" aria-label="Seek">
+          <span class="tot-time" id="tot-time">0:00</span>
         </div>
       </div>
 
       <div class="control">
         <div class="control-options">
-          <i class="fa-solid fa-record-vinyl"></i>
-          <i class="fa-solid fa-download"></i>
-          <i class="fa-regular fa-bookmark"></i>
-          <i class="fa-solid fa-volume-high"></i>
-          <input type="range" min="0" max="100" class="volumebar" >
+          <button id="vinyl-btn" aria-label="Spin album"><i class="fa-solid fa-record-vinyl"></i></button>
+          <button id="download-btn" aria-label="Download"><i class="fa-solid fa-download"></i></button>
+          <button id="save-btn" aria-label="Save"><i class="fa-regular fa-bookmark"></i></button>
+          <button class="vol-ctl" id="mute-btn" aria-label="Mute"><i class="fa-solid fa-volume-high"></i></button>
+          <input type="range" min="0" max="100" value="70" class="volumebar vol-ctl" id="volume" aria-label="Volume">
         </div>
       </div>
-
     </div>
   </div>
+
+  <!-- Mobile bottom tab bar -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button data-view="home" class="active"><i class="fa-solid fa-house"></i><span>Home</span></button>
+    <button data-view="search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+    <button data-view="library"><i class="fa-solid fa-book"></i><span>Your Library</span></button>
+  </nav>
+
+  <!-- Popup menu (card options, profile) -->
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+  <div class="menu" id="menu" role="menu" hidden></div>
+
+  <dialog id="playlist-dialog">
+    <form method="dialog" id="playlist-form">
+      <h3>Create playlist</h3>
+      <input type="text" id="playlist-name" maxlength="40" placeholder="Playlist name" required aria-label="Playlist name">
+      <div class="dialog-actions">
+        <button type="button" class="badge btn-cancel" id="playlist-cancel">Cancel</button>
+        <button type="submit" class="badge">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="queue-dialog">
+    <div class="dialog-head"><h3>Queue</h3><button class="badge btn-cancel" id="queue-close">Close</button></div>
+    <ul id="queue-list"></ul>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/meta.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
